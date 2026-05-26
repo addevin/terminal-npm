@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 10px;
+        }
+        .terminal-base{
+            background: #001f3f;
+            width: calc(100%-10px);
+            height: 100%;
+            min-height: 100px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            padding: 10px ;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .flex{
+            display: flex;
+        }
+        .col{
+            flex-direction: column;
+        }
+        .items-center{
+            align-items: center;
+        }
+        .flex-1{
+            flex: 1;
+        }
+        .gap-2{
+            gap: 10px;
+        }
+        .p-0{
+            padding: 0;
+        }
+        .m-0{
+            margin: 0;
+        }
+        .terminal-input{
+            width: 100%;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            border: 0;
+            caret-color: #e3e3e3;
+            caret-shape: block;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-base flex col gap-2">
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">user@system</p>
+            <p style="color: yellow;" class="p-0 m-0">~/path/somewhere</p>
+        </div>
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">$</p>
+            <p style="color: white;" class="p-0 m-0">cd ../</p>
+        </div>
+        <!--  -->
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">user@system</p>
+            <p style="color: yellow;" class="p-0 m-0">~/path/somewhere</p>
+        </div>
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">$</p>
+            <p style="color: white;" class="p-0 m-0">ls</p>
+        </div>
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">></p>
+            <p style="color: white;" class="p-0 m-0">bash.exe.stackdump  calc/  env.sh  golang/  main.sh*  package-lock.json  progreess-bar-animate.html  terminal.html  teset.html  test-ssr/</p>
+        </div>
+        <!--  -->
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">user@system</p>
+            <p style="color: yellow;" class="p-0 m-0">~/path/somewhere</p>
+        </div>
+        <div class="flex items-center gap-2 p-0">
+            <p style="color: rgb(25, 209, 209);" class="p-0 m-0">$</p>
+            <p style="color: white;" class="p-0 m-0 flex-1"><input type="text" class="terminal-input" onchange="inputValueChanged(event)"></p>
+        </div>
+    </div>
+    
+    <div class="temp"></div>
+    <script src="./terminal.js"></script>
+    <script>
+        /* document.getElementsByClassName('terminal-base')[0].addEventListener('click', function(e) {
+            document.getElementsByClassName('terminal-input')[0]?.focus();
+        });
+        function inputValueChanged(event){
+            if(event.target.value){
+                runCommand(event.target.value.split(' '));
+            }
+        }
+        
+        function runCommand(cmdArray){
+            let toExecute = getCommandsToExecute(cmdArray[0]);
+            cmdArray.shift();
+            console.log(toExecute(cmdArray));
+        }
+
+        function getCommandsToExecute(command){
+            const commonCommands = {
+                hello: function(){
+                    return {res: 'hello', error:null};
+                },
+                echo: function(...args){
+                    return {res: 'echo: '+(args.join(' ').split(',').join(' ')), error:null};
+                },
+                404: function(){
+                    return {res: '404: command not found', error:'404: command not found'};
+                },
+                error: function(){
+                    return {res: null, error:'some error detected'};
+                }
+            }
+            if(commonCommands[command] && typeof commonCommands[command] === 'function'){
+                return commonCommands[command];
+            }else{
+                return commonCommands[404];
+            }
+        } */
+
+        
+        
+        // USER SIDE:
+
+        
+        
+
+        let t = new ADTerminal();
+        t.updateUserInfo();
+        t.registerCommands({
+            test: (cmd)=>{
+                cmd.cmdRef.writeLn('Test is working!');
+                cmd.cmdRef.exit();
+            },
+            
+            clearTimeout: (cmd)=>{
+                cmd.cmdRef.writeLn('Terminal history initialized \n');
+                let i = 0;
+                let timerRef = setInterval(() => {
+                    if(i==11){
+                        cmd.cmdRef.clear();
+                        cmd.cmdRef.writeLn('Exiting...');
+                        setTimeout(() => {
+                            cmd.cmdRef.clear();
+                            cmd.cmdRef.writeLn('App Exited.');
+                            cmd.cmdRef.exit();
+                        }, 1000);
+                        clearInterval(timerRef);
+                        return;
+                    }
+                        cmd.cmdRef.clear();
+                        cmd.cmdRef.writeLn('cleared ',i,'time');
+                    
+                    i++;
+                }, 1000);
+            },
+            ls: (cmd)=>{
+                const pathInp = document.createElement('input');
+                pathInp.style.display = 'none';
+                pathInp.setAttribute('type', 'file');
+                pathInp.setAttribute('webkitdirectory', '');
+                pathInp.setAttribute('directory', '');
+                pathInp.setAttribute('multiple', '');
+                document.body.appendChild(pathInp)
+                pathInp.click();
+                addEventListener('change',(e)=>{
+                    const selectedFolders = event.target.files;
+                    
+                    for(let i = 0; i < e.target.files.length; i++)
+                    {
+                        cmd.cmdRef.writeLn(e.target.files[i].name+'\n');
+                    }
+                    event.target.value = '';
+                    setTimeout(() => {
+                        pathInp.remove();
+                    }, 1000);
+                    cmd.cmdRef.exit();
+                })
+            },
+            lines: (cmd)=>{
+                
+                cmd.cmdRef.writeLn('something\n');
+                cmd.cmdRef.writeLn('something\n');
+                cmd.cmdRef.writeLn('something\n');
+            },
+            login: async (cmd) => {
+                cmd.cmdRef.writeLn('Enter username:');
+                const username  = (await cmd.cmdRef.dialogAsync()).input;
+                cmd.cmdRef.updateUserInfo({username:username+'@terminal', path:'~/root'});
+                cmd.cmdRef.writeLn('fake login as ',username);
+                cmd.cmdRef.exit();
+                cmd.cmdRef.exit();
+                cmd.cmdRef.exit();
+            },
+            run: (cmd) => {
+                cmd.cmdRef.writeLn('running cmd:', cmd.args.join(' ').split(',').join(' '));
+                cmd.cmdRef.runCommand(cmd.args.join(' ').split(',').join(' '))
+                cmd.cmdRef.writeLn('ran cmd!');
+            },
+            ask:async (cmd)=>{
+                cmd.cmdRef.writeLn('What\'s your name?');
+                const name = await cmd.cmdRef.dialogAsync()
+                cmd.cmdRef.writeLn('your name is', name.input);
+                cmd.cmdRef.exit();
+            },
+            exec : (cmd)=>{
+
+            },
+            cd: async(cmd)=>{
+                cmd.cmdRef.writeLn('where do you want to go?');
+                await cmd.cmdRef.dialogAsync()
+                cmd.cmdRef.writeLn('i can\'t let you go there, sorry!');
+                cmd.cmdRef.exit();
+            },
+            array:(cmd)=>{
+                cmd.cmdRef.writeLn('see the dummy array');
+                cmd.cmdRef.writeLn(['what','where','why']);
+                cmd.cmdRef.exit();
+            },
+            obj:(cmd)=>{
+                cmd.cmdRef.writeLn('see the dummy object');
+                cmd.cmdRef.writeLn({ask:['what','where','why']});
+                cmd.cmdRef.exit();
+            },
+            starTree: async(cmd)=>{
+                cmd.cmdRef.writeLn('how many rows?');
+                let n = new Number((await cmd.cmdRef.dialogAsync()).input)??1;
+                for (let i = 1; i <= n; i++) {
+                    let str = "* ";
+                    cmd.cmdRef.writeLn(str.repeat(i));
+                }
+                if(!n){
+                    cmd.cmdRef.writeLn('Invalid number');
+                }
+                cmd.cmdRef.exit();
+            },
+            node :(cmd)=>{
+                cmd.cmdRef.writeLn('--- run javascript ---');
+                const tempLogRef = console.log;
+                const nodejs = async()=>{
+                    console.log = cmd.cmdRef.writeLn;
+                    cmd.cmdRef.writeLn(eval((await cmd.cmdRef.dialogAsync()).input));
+                    console.log = tempLogRef;
+                    nodejs();
+                }
+                nodejs();
+            },
+            ssh :async(cmd)=>{
+                if(cmd.args.length){
+                    cmd.cmdRef.writeLn('--- SSH started ---');
+                    // cmd.cmdRef.writeLn(eval((await cmd.cmdRef.dialogAsync()).input));
+                    
+                    const ws = new WebSocket('ws://localhost:2222'); // Adjust the WebSocket URL
+
+                    ws.addEventListener('open', () => {
+                    writeToTerminal('Connected to the SSH server.');
+                    });
+
+                    ws.addEventListener('message', (event) => {
+                    writeToTerminal(event.data);
+                    });
+
+                    ws.addEventListener('close', () => {
+                    writeToTerminal('Connection closed.');
+                    });
+
+                    function writeToTerminal(message) {
+                    const terminal = document.getElementById('terminal');
+                    terminal.value += message + '\n';
+                    }
+
+                    function sendCommand() {
+                    const commandInput = document.getElementById('commandInput');
+                    const command = commandInput.value;
+
+                    if (command) {
+                        ws.send(command);
+                    }
+                    }
+                }else{
+                    cmd.cmdRef.writeLn('--- INVALID SSH ---');
+                }
+                cmd.cmdRef.writeLn('--- CONNECTION MIGHT FAIL, EXITING ---');
+                        cmd.cmdRef.exit();
+            },
+            '***' :(cmd)=>{
+                const url = 'http://localhost:3000/execute-command'; // Update with your server's URL
+                // const url = 'http://localhost:3000/execute-command-with-input'; // Update with your server's URL
+                    const requestData = {
+                    command: cmd.command+' '+cmd.args.join(' '),
+                    // input: 'console.log("Hlelloth wewe")',
+                    };
+
+                    fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestData),
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.json().then(data => {
+                                throw new Error(data.error || `HTTP error! Status: ${response.status}`);
+                            });
+
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Response:', data);
+                        if(data.error){
+                            cmd.cmdRef.writeLn(data.error);
+                        }
+                        if(data.output){
+                            cmd.cmdRef.writeLn(data.output);
+
+                        }
+                        cmd.cmdRef.exit();
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        cmd.cmdRef.writeLn('Error:', error.message);
+                        cmd.cmdRef.exit();
+                    });
+                
+            },
+            joke: async (cmd) => {
+                cmd.cmdRef.writeLn('Welcome');
+                const chat = async()=>{
+                    const inputText = (await cmd.cmdRef.dialogAsync()).input;
+                    if(inputText==='exit'){
+                        cmd.cmdRef.writeLn('Exiting...');
+                        cmd.cmdRef.exit();
+                    }else{
+                        // Call the Funtranslations API for Yoda Speak translation
+                        // const response = await fetch(`https://v2.jokeapi.dev/joke/${encodeURIComponent(inputText)}`);
+                        // const responseData = await response.json();
+    
+        
+                        // cmd.cmdRef.writeLn(`${responseData.joke || responseData.setup + ' ' + responseData.delivery}`??'No Data');
+                        const elizaBot = new ElizaBot();
+                         const elizaResponse = elizaBot.transform(userInput);
+                        cmd.cmdRef.writeLn(`${elizaResponse}`??'No Data');
+                        chat();
+                    }
+
+                }
+                chat();
+            }
+        })
+        t.init({appendTo:'div.temp'});
+    </script>
+</body>
+</html>

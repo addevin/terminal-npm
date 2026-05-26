@@ -1,0 +1,25 @@
+{
+  "name": "webterminal",
+  "version": "1.0.0",
+  "description": "A web based terminal with rich apis from the first release",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo code and code",
+    "build": "tsc"
+  },
+  "keywords": [
+    "web",
+    "terminal",
+    "webterminal",
+    "console",
+    "bash",
+    "bashui",
+    "terminalui",
+    "webconsole"
+  ],
+  "author": "Adil",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
